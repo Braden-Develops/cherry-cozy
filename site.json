@@ -19,7 +19,7 @@
     },
     {
       "key": "03_tea_party",
-      "unlocked": true,
+      "unlocked": false,
       "teaser": "At the bottom of ninety-nine stairs waits a monster... with a teapot.",
       "youtube": "",
       "art": "",
@@ -27,7 +27,7 @@
     },
     {
       "key": "04_inn",
-      "unlocked": false,
+      "unlocked": true,
       "teaser": "After a very long quest, Cherry finds a cozy inn with a glowing save point.",
       "youtube": "",
       "art": "story3_base_v2.png",
