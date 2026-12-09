@@ -116,6 +116,21 @@ border-top:1px solid var(--line);font-size:14px}
 .filters button{font:inherit;font-size:14px;font-weight:700;padding:6px 13px;border-radius:999px;cursor:pointer;
 border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.pick-open:not(.btn){all:unset;cursor:pointer;color:var(--soft)}
+.story.locked{cursor:pointer}.story.locked .pick-open::after{content:"";position:absolute;inset:0}
+.picked-chip{display:none;background:var(--chip-pg)}.story.picked .picked-chip{display:inline-block}
+.story.picked{border-color:var(--sun)}
+.picker{padding:22px 22px 0;width:min(92vw,560px)}.picker h2{margin:0;font-size:24px}
+.picker-sub{margin:4px 0 14px;color:var(--soft)}
+.picks{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:58vh;overflow:auto}
+.pick{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;gap:2px;padding:12px 14px;
+border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.pick:hover{border-color:var(--cherry)}.pick:focus-visible{outline:2px solid var(--cherry);outline-offset:2px}
+.pick[aria-pressed=true]{border-color:var(--cherry);background:var(--rose)}
+.pick-title{font-weight:800}.pick-teaser{color:var(--soft);font-size:15px;line-height:1.4}
+.pick[aria-pressed=true] .pick-title::before{content:"⭐  "}
+.picker-bar{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;
+padding:14px 0 18px;margin-top:6px}.picker-msg{font-weight:700;font-size:15px}
 dialog{border:0;padding:0;border-radius:var(--r);max-width:min(92vw,720px);background:var(--card);color:var(--ink);
 box-shadow:0 20px 60px rgba(0,0,0,.25)}dialog::backdrop{background:rgba(23,20,40,.6)}
 dialog img{max-height:78vh;width:auto;margin:0 auto;background:var(--sheet);filter:var(--sheet-dim)}
@@ -146,6 +161,21 @@ document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pre
 const f=b.dataset.f;document.querySelectorAll('.pages .page').forEach(p=>{p.hidden=!(f==='all'||
 (f==='fav'?favs.has(p.dataset.id):p.dataset.story===f));});}));
 syncHearts();
+const PK='cherry-cozy-pick',picker=document.getElementById('picker');
+function syncPick(){const k=localStorage.getItem(PK);
+document.querySelectorAll('.story.locked').forEach(c=>c.classList.toggle('picked',c.dataset.key===k));
+if(!picker)return;let t='';picker.querySelectorAll('.pick').forEach(b=>{const on=b.dataset.key===k;
+b.setAttribute('aria-pressed',on);if(on)t=b.dataset.title;});
+picker.querySelector('.picker-msg').textContent=t?`Next up: ${t}`:'';picker.querySelector('.tell').hidden=!t;}
+document.addEventListener('click',e=>{const o=e.target.closest('.pick-open');if(o&&picker){
+if(o.dataset.key)localStorage.setItem(PK,o.dataset.key);syncPick();picker.showModal();return;}
+const b=e.target.closest('.pick');if(b){const k=localStorage.getItem(PK)===b.dataset.key?null:b.dataset.key;
+k?localStorage.setItem(PK,k):localStorage.removeItem(PK);syncPick();return;}
+if(e.target.closest('.tell')){const t=picker.querySelector('.pick[aria-pressed=true]')?.dataset.title;if(!t)return;
+const msg=`Can you read me "${t}" tonight? \u{1F319}`;const m=picker.querySelector('.picker-msg');
+if(navigator.share)navigator.share({text:msg}).catch(()=>{});
+else navigator.clipboard.writeText(msg).then(()=>{m.textContent='Copied! Paste it to Braden.';});}});
+syncPick();
 const root=document.documentElement,tb=document.getElementById('theme');
 const isNight=()=>root.dataset.theme?root.dataset.theme==='night':matchMedia('(prefers-color-scheme: dark)').matches;
 const syncTheme=()=>{const n=isNight();tb.textContent=n?'☀️':'\u{1F319}';tb.title=n?'Day mode':'Night mode';};
@@ -253,9 +283,9 @@ def main():
         else:
             thumb = f'<div class="thumb empty">{CHERRY_SVG}</div>'
         if not s["open"]:
-            cards.append(f"""<div class="story locked">{thumb}<span class="lock" aria-hidden="true">&#128274;</span>
-<div class="body"><span class="num">Story {i+1}</span><h3>{html.escape(s["title"])}</h3>
-<div class="chips"><span class="chip">&#128274; Unlocks at bedtime</span></div></div></div>""")
+            cards.append(f"""<div class="story locked" data-key="{s["key"]}">{thumb}<span class="lock" aria-hidden="true">&#128274;</span>
+<div class="body"><span class="num">Story {i+1}</span><h3><button class="pick-open" data-key="{s["key"]}">{html.escape(s["title"])}</button></h3>
+<div class="chips"><span class="chip">&#128274; Unlocks at bedtime</span><span class="chip picked-chip">&#11088; Picked for next time</span></div></div></div>""")
             continue
         chips = ""
         if youtube_id(s.get("youtube")):
@@ -266,11 +296,22 @@ def main():
 <h3><a href="stories/{s["key"]}.html">{html.escape(s["title"])}</a></h3><div class="chips">{chips}</div></div></div>""")
     book = '<a class="btn ghost" href="coloring/cherry-coloring-book.pdf" download>Download the whole coloring book</a>' \
         if (ROOT / "coloring" / "cherry-coloring-book.pdf").exists() else ""
+    locked = [s for s in stories if not s["open"]]
+    pick_btn = '<button class="btn pick-open">&#10024; Choose a new story</button>' if locked else ""
+    picker = ""
+    if locked:
+        items = "".join(f"""<li><button class="pick" data-key="{s["key"]}" data-title="{html.escape(s["title"])}" aria-pressed="false">
+<span class="pick-title">{html.escape(s["title"])}</span><span class="pick-teaser">{html.escape(s.get("teaser", ""))}</span>
+</button></li>""" for s in locked)
+        picker = f"""<dialog id="picker" aria-labelledby="picker-h"><div class="picker">
+<h2 id="picker-h">Choose a new story</h2><p class="picker-sub">Pick the one you want Braden to read next.</p>
+<ul class="picks">{items}</ul><div class="picker-bar"><span class="picker-msg" aria-live="polite"></span>
+<span style="display:flex;gap:8px"><button class="btn tell" hidden>Tell Braden</button>
+<button class="btn ghost" onclick="this.closest('dialog').close()">Close</button></span></div></div></dialog>"""
     body = f"""<main class="wrap"><section class="hero"><h1>Bedtime stories for Cherry</h1>
 <p>Cozy stories about a rose-gold knight and her very small lavender dragon, Biscuit. Read them, watch them,
-and color them in.</p><div class="cta"><a class="btn" href="stories/{opened[-1]["key"]}.html">Newest story</a>
-<a class="btn ghost" href="coloring.html">See all coloring pages</a>{book}</div></section>
-<h2 class="sec">The stories</h2><div class="stories">{"".join(cards)}</div></main>"""
+and color them in.</p><div class="cta">{pick_btn}{book}</div></section>
+<h2 class="sec">The stories</h2><div class="stories">{"".join(cards)}</div></main>{picker}"""
     (ROOT / "index.html").write_text(page("Cherry's Cozy Corner", body, "", "stories"), encoding="utf-8")
 
     for p in all_pages:

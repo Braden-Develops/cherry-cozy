@@ -1,9 +1,10 @@
 {
-  "_help": "One entry per '## ' story in cherry-bedtime/stories.md, same order. unlocked: true publishes the story page, text and its coloring pages (false = a locked card only). youtube: any YouTube link. art: illustration under cherry-bedtime/art (make_art.py copies it to art/<key>.jpg). pages: filled by cherry-coloring/publish.py.",
+  "_help": "One entry per '## ' story in cherry-bedtime/stories.md, same order. unlocked: true publishes the story page, text and its coloring pages (false = a locked card only). youtube: any YouTube link. art: illustration under cherry-bedtime/art (make_art.py copies it to art/<key>.jpg). pages: filled by cherry-coloring/publish.py. teaser: one spoiler-free line for the story picker.",
   "stories": [
     {
       "key": "01_lantern",
       "unlocked": true,
+      "teaser": "Every night, Cherry keeps the Last Lantern glowing for the whole sleepy kingdom.",
       "youtube": "https://youtu.be/kos_P-TnK58",
       "art": "story1.png",
       "pages": []
@@ -11,6 +12,7 @@
     {
       "key": "02_regiment",
       "unlocked": false,
+      "teaser": "Twelve tiny painted soldiers wake up at night to guard Cherry's dreams.",
       "youtube": "",
       "art": "regiment/best.png",
       "pages": []
@@ -18,6 +20,7 @@
     {
       "key": "03_tea_party",
       "unlocked": true,
+      "teaser": "At the bottom of ninety-nine stairs waits a monster... with a teapot.",
       "youtube": "",
       "art": "",
       "pages": []
@@ -25,6 +28,7 @@
     {
       "key": "04_inn",
       "unlocked": false,
+      "teaser": "After a very long quest, Cherry finds a cozy inn with a glowing save point.",
       "youtube": "",
       "art": "story3_base_v2.png",
       "pages": []
@@ -32,6 +36,7 @@
     {
       "key": "05_blocks",
       "unlocked": true,
+      "teaser": "Cherry and Biscuit wake up in a land made of blocks and build a home.",
       "youtube": "https://youtu.be/wP4a8u0LmVE",
       "art": "story2.png",
       "pages": []
@@ -39,6 +44,7 @@
     {
       "key": "06_bakery",
       "unlocked": false,
+      "teaser": "The moon is hungry, and only starlight cookies will do.",
       "youtube": "",
       "art": "bakery/best.png",
       "pages": []
@@ -46,6 +52,7 @@
     {
       "key": "07_orc",
       "unlocked": false,
+      "teaser": "The scariest orc in the Iron Wastes has a secret wish.",
       "youtube": "",
       "art": "orc/best.png",
       "pages": []
@@ -53,6 +60,7 @@
     {
       "key": "08_pearl_library",
       "unlocked": false,
+      "teaser": "A message in a bottle calls Cherry to a library under the sea.",
       "youtube": "",
       "art": "pearl/best.png",
       "pages": []
@@ -60,6 +68,7 @@
     {
       "key": "09_cloud_ship",
       "unlocked": false,
+      "teaser": "On a windy night, a ship with cloud sails knocks at Cherry's window.",
       "youtube": "",
       "art": "cloudship/best.png",
       "pages": []
@@ -67,6 +76,7 @@
     {
       "key": "10_festival",
       "unlocked": false,
+      "teaser": "On the longest night of winter, the whole kingdom makes small wishes.",
       "youtube": "",
       "art": "festival/best.png",
       "pages": []
@@ -74,6 +84,7 @@
     {
       "key": "11_archivist",
       "unlocked": false,
+      "teaser": "A hiccupping dragon, a terrible prophecy, and a librarian named Braden.",
       "youtube": "",
       "art": "story4/best.png",
       "pages": []
