@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Knight of the Last Lantern</title><meta name="robots" content="noindex">
+<meta name="theme-color" content="#fff8f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171428" media="(prefers-color-scheme: dark)">
+<script>try{const t=localStorage.getItem("cherry-cozy-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 64 64' aria-hidden='true'><path d='M33 6c-2 10-8 20-17 28M33 6c3 11 9 20 15 25' fill='none' stroke='%235b7a3a' stroke-width='3' stroke-linecap='round'/><path d='M33 6c6-3 14-2 18 3-6 2-12 1-18-3z' fill='%237da453'/><circle cx='17' cy='44' r='12' fill='%23c8324b'/><circle cx='47' cy='41' r='12' fill='%23c8324b'/><circle cx='13' cy='40' r='3' fill='%23fff' opacity='.6'/><circle cx='43' cy='37' r='3' fill='%23fff' opacity='.6'/></svg>">
+<style>
+:root{--paper:#fff8f1;--card:#fffdfa;--ink:#3a2a36;--soft:#7a6672;--cherry:#c8324b;--rose:#f6d3d9;
+--lav:#e6ddf5;--sun:#f4c95d;--line:#ecdcd3;--r:18px;--sheet:#fff;--sheet-dim:none;--chip-pg:#fbedc6;
+--shadow:rgba(120,60,70,.10);--on-ink:#fff;color-scheme:light}
+:root[data-theme=night]--paper:#171428;--card:#211d36;--ink:#ece6f6;--soft:#a99fbf;--cherry:#f07a8e;--rose:#4a2f4b;--lav:#3a3260;--sun:#e9c46a;--line:#342e50;--sheet:#f3efe6;--sheet-dim:brightness(.82);--chip-pg:#4a4026;--shadow:rgba(0,0,0,.35);--on-ink:#171428;color-scheme:dark
+@media (prefers-color-scheme:dark){:root:not([data-theme=day])--paper:#171428;--card:#211d36;--ink:#ece6f6;--soft:#a99fbf;--cherry:#f07a8e;--rose:#4a2f4b;--lav:#3a3260;--sun:#e9c46a;--line:#342e50;--sheet:#f3efe6;--sheet-dim:brightness(.82);--chip-pg:#4a4026;--shadow:rgba(0,0,0,.35);--on-ink:#171428;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 ui-rounded,"SF Pro Rounded","Nunito",
+"Segoe UI",system-ui,sans-serif;transition:background .3s,color .3s}
+a{color:var(--cherry)}img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{padding:28px 0 8px}header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;
+font-size:22px;letter-spacing:-.01em}.mark{width:34px;height:34px}
+nav.links{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+nav.links a{text-decoration:none;color:var(--ink);padding:7px 14px;border-radius:999px;font-weight:700;font-size:15px}
+nav.links a:hover,nav.links a[aria-current]{background:var(--rose)}
+.theme{font:inherit;font-size:17px;line-height:1;border:1px solid var(--line);background:var(--card);
+color:var(--ink);border-radius:999px;width:38px;height:36px;cursor:pointer}
+.hero{padding:36px 0 18px}.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--soft);max-width:560px;font-size:18px}
+h2.sec{font-size:24px;margin:36px 0 14px}
+.stories{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;padding-bottom:20px}
+.story{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.story:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--shadow)}
+.story .thumb{aspect-ratio:17/11;background:var(--sheet);border-bottom:1px solid var(--line);overflow:hidden}
+.story .thumb img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:var(--sheet-dim)}
+.story .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.num{font-size:13px;font-weight:800;color:var(--cherry);letter-spacing:.06em;text-transform:uppercase}
+.story h3{margin:0;font-size:19px;line-height:1.25}.story h3 a{color:var(--ink);text-decoration:none}
+.story h3 a::after{content:"";position:absolute;inset:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.chip{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--lav);color:var(--ink)}
+.chip.video{background:var(--rose)}.chip.pages{background:var(--chip-pg)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;font-weight:800;
+font-size:15px;text-decoration:none;border:0;cursor:pointer;background:var(--cherry);color:var(--on-ink);font-family:inherit}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.05)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+/* story page */
+.story-head{padding:28px 0 6px;text-align:center}.story-head h1{font-size:clamp(28px,4.4vw,42px);line-height:1.15;
+margin:6px 0}.story-head .date{color:var(--soft);font-size:15px}
+.video{max-width:820px;margin:22px auto;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000}
+.video iframe{width:100%;height:100%;border:0}
+.novideo{max-width:820px;margin:18px auto;text-align:center;color:var(--soft);font-size:15px}
+.text{max-width:640px;margin:0 auto;font:19px/1.75 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.text p{margin:0 0 1em}.text p.good{font-style:italic;color:var(--soft);margin:0 0 .3em}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.page{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+.page button.open{all:unset;cursor:zoom-in;display:block}
+.page img{aspect-ratio:17/22;object-fit:contain;width:100%;background:var(--sheet);filter:var(--sheet-dim)}
+.page .bar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;
+border-top:1px solid var(--line);font-size:14px}
+.page .bar a{font-weight:800;text-decoration:none}
+.page .story-name{color:var(--soft);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heart{all:unset;cursor:pointer;font-size:20px;line-height:1;padding:2px 4px;color:var(--soft)}
+.heart[aria-pressed=true]{color:var(--cherry)}
+.pager{display:flex;justify-content:space-between;gap:12px;max-width:820px;margin:40px auto 10px;flex-wrap:wrap}
+.pager a{text-decoration:none;font-weight:800}
+/* grid page */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 18px}
+.filters button{font:inherit;font-size:14px;font-weight:700;padding:6px 13px;border-radius:999px;cursor:pointer;
+border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+dialog{border:0;padding:0;border-radius:var(--r);max-width:min(92vw,720px);background:var(--card);color:var(--ink);
+box-shadow:0 20px 60px rgba(0,0,0,.25)}dialog::backdrop{background:rgba(23,20,40,.6)}
+dialog img{max-height:78vh;width:auto;margin:0 auto;background:var(--sheet);filter:var(--sheet-dim)}
+dialog .bar{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px 14px;
+border-top:1px solid var(--line);flex-wrap:wrap}
+footer{color:var(--soft);font-size:14px;text-align:center;padding:50px 0 40px}
+@media (max-width:560px){body{font-size:16px}.text{font-size:18px}nav.links{margin-left:0}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M33 6c-2 10-8 20-17 28M33 6c3 11 9 20 15 25" fill="none" stroke="#5b7a3a" stroke-width="3" stroke-linecap="round"/><path d="M33 6c6-3 14-2 18 3-6 2-12 1-18-3z" fill="#7da453"/><circle cx="17" cy="44" r="12" fill="#c8324b"/><circle cx="47" cy="41" r="12" fill="#c8324b"/><circle cx="13" cy="40" r="3" fill="#fff" opacity=".6"/><circle cx="43" cy="37" r="3" fill="#fff" opacity=".6"/></svg>Cherry&rsquo;s Cozy Corner</a>
+<nav class="links"><a href="../index.html" aria-current="page">Stories</a><a href="../coloring.html">Coloring pages</a>
+<button class="theme" id="theme" aria-label="Switch between day and night">&#127769;</button></nav></div></header>
+<main class="wrap"><div class="story-head"><div class="num">Story 1</div>
+<h1>The Knight of the Last Lantern</h1><div class="date">12/6/26</div></div>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/kos_P-TnK58?rel=0" title="The Knight of the Last Lantern" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><article class="text"><p>Far away, past the Whispering Pines and over the Hills of Sugared Frost, there stood a small stone tower with a round pink door. In that tower lived a knight named Cherry.</p><p>Cherry was the bravest knight in all the Seven Valleys. She wore armor that shimmered rose-gold, a cape the color of strawberry milk, and a helmet with a tiny white feather that bounced when she walked. She had faced down trolls and stared down storms. Once she made an entire goblin warband apologize for being rude.</p><p>But every night, when the moon came up like a big silver cookie, Cherry had one very important job. She was the Keeper of the Last Lantern.</p><p>The Last Lantern hung at the very top of her tower. Its light was soft and golden, and it shone across the whole sleepy kingdom. As long as it glowed, every creature in the valleys could find its way home to bed.</p><p>Tonight, Cherry climbed the spiral stairs in her fuzziest socks. Her armor was hung up neatly on its stand, polished and gleaming, and she had changed into her favorite pajamas: the ones with little stars on them.</p><p>Waiting for her at the top was Biscuit.</p><p>Biscuit was a dragon. A very small dragon, about the size of a teapot, with lavender scales and wings that were much too big for him. He snored little puffs of glitter when he slept, and he was very, very proud to be Cherry&#x27;s squire.</p><p>&quot;Is it time?&quot; Biscuit yawned.</p><p>&quot;It&#x27;s time,&quot; said Cherry, and she lifted the Lantern&#x27;s glass door.</p><p>Inside, the flame had grown small and tired from a long day of glowing. So Cherry did what she did every night. She leaned close and whispered three good things from her day into the light.</p><p>&quot;The first good thing,&quot; she said, &quot;is that I played the whole moonlight song on the piano without missing a single note, and the bluebirds on the windowsill stopped to listen.&quot;</p><p>The flame flickered a little brighter.</p><p>&quot;The second good thing is that the baker gave Biscuit an extra honey roll, and he was so happy he hiccupped sparkles for an hour.&quot;</p><p>Biscuit nodded seriously. &quot;It was a very good roll.&quot;</p><p>The flame grew warmer.</p><p>&quot;And the third good thing,&quot; Cherry said softly, &quot;is that somewhere out there, someone was thinking about me today. I could feel it, like a warm cup of cocoa you don&#x27;t have to hold.&quot;</p><p>And the flame bloomed into the brightest, coziest gold it had been all week.</p><p>Its light spilled out the window and drifted across the valleys. It touched the little block-built cottages on the hill, where the villagers had stacked stone and wood into wobbly, lovely homes. It touched the owls, who blinked and settled their feathers. It touched the brave old giant who slept under the mountain, and he smiled in his dreams and rolled over with a rumble like distant thunder.</p><p>Down in the Whispering Pines, a lost little fox looked up, saw the golden glow, and found her way home to her den.</p><p>&quot;Good job,&quot; Biscuit mumbled, already curling up in the basket by the window.</p><p>Cherry tucked a tiny blanket over him. Then she wrapped herself in the big quilt her grandmother had stitched, the one covered in patches of every color with two little red cherries stitched in one corner, and sat by the window to watch the Lantern glow.</p><p>Outside, snow began to fall. Not cold snow, but the soft, quiet kind that makes the whole world feel hushed and safe.</p><p>The Knight of the Last Lantern let her eyes grow heavy. Her sword was put away. Her armor was resting. There were no trolls tonight, no storms, no goblins with bad manners. Only the warm light, the gentle snow, and the sound of a very small dragon snoring glitter.</p><p>And because she had kept the light burning for everyone else, the Lantern kept it burning for her, too, all night long, glowing just a little bit brighter right over her pillow.</p><p class="good">Goodnight, brave knight.</p><p class="good">Goodnight, little dragon.</p><p class="good">Goodnight, Cherry.</p></article>
+<div style="max-width:880px;margin:30px auto 0"></div>
+<nav class="pager"><span></span><a href="02_regiment.html">The Little Painted Regiment &rarr;</a></nav></main><dialog id="viewer"><img alt=""><div class="bar"><span class="cap"></span>
+<span style="display:flex;gap:8px;align-items:center"><button class="heart" data-id="" aria-label="Favorite">&#9825;</button>
+<a class="btn dl" href="#" download>Download PDF</a>
+<button class="btn ghost" onclick="this.closest('dialog').close()">Close</button></span></div></dialog>
+<footer>Made with love, for Cherry. Goodnight, Biscuit. &#127826;</footer>
+<script>
+const KEY='cherry-cozy-favs';const favs=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));
+function syncHearts(){document.querySelectorAll('.heart').forEach(h=>{const on=favs.has(h.dataset.id);
+h.setAttribute('aria-pressed',on);h.textContent=on?'♥':'♡';});
+const n=document.getElementById('favcount');if(n)n.textContent=favs.size?`(${favs.size})`:'';}
+document.addEventListener('click',e=>{const h=e.target.closest('.heart');if(h){favs.has(h.dataset.id)?
+favs.delete(h.dataset.id):favs.add(h.dataset.id);localStorage.setItem(KEY,JSON.stringify([...favs]));syncHearts();return;}
+const o=e.target.closest('button.open');if(o){const d=document.getElementById('viewer');
+d.querySelector('img').src=o.dataset.full;d.querySelector('img').alt=o.dataset.alt;
+d.querySelector('.dl').href=o.dataset.pdf;d.querySelector('.cap').textContent=o.dataset.alt;
+d.querySelector('.heart').dataset.id=o.dataset.id;syncHearts();d.showModal();}
+if(e.target.matches('dialog'))e.target.close();});
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+const f=b.dataset.f;document.querySelectorAll('.pages .page').forEach(p=>{p.hidden=!(f==='all'||
+(f==='fav'?favs.has(p.dataset.id):p.dataset.story===f));});}));
+syncHearts();
+const root=document.documentElement,tb=document.getElementById('theme');
+const isNight=()=>root.dataset.theme?root.dataset.theme==='night':matchMedia('(prefers-color-scheme: dark)').matches;
+const syncTheme=()=>{const n=isNight();tb.textContent=n?'☀️':'\u{1F319}';tb.title=n?'Day mode':'Night mode';};
+tb.addEventListener('click',()=>{root.dataset.theme=isNight()?'day':'night';
+localStorage.setItem('cherry-cozy-theme',root.dataset.theme);syncTheme();});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',syncTheme);syncTheme();
+</script></body></html>

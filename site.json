@@ -1,0 +1,61 @@
+{
+  "_help": "One entry per '## ' story in stories.md, same order. youtube: any YouTube link (unlisted is fine). pages: coloring/<stem>.pdf/.png, filled by cherry-coloring/publish.py.",
+  "stories": [
+    {
+      "key": "01_lantern",
+      "youtube": "https://youtu.be/kos_P-TnK58",
+      "pages": []
+    },
+    {
+      "key": "02_regiment",
+      "youtube": "",
+      "pages": []
+    },
+    {
+      "key": "03_tea_party",
+      "youtube": "",
+      "pages": []
+    },
+    {
+      "key": "04_inn",
+      "youtube": "",
+      "pages": []
+    },
+    {
+      "key": "05_blocks",
+      "youtube": "https://youtu.be/wP4a8u0LmVE",
+      "pages": []
+    },
+    {
+      "key": "06_bakery",
+      "youtube": "",
+      "pages": []
+    },
+    {
+      "key": "07_orc",
+      "youtube": "",
+      "pages": []
+    },
+    {
+      "key": "08_pearl_library",
+      "youtube": "",
+      "pages": []
+    },
+    {
+      "key": "09_cloud_ship",
+      "youtube": "",
+      "pages": []
+    },
+    {
+      "key": "10_festival",
+      "youtube": "",
+      "pages": []
+    },
+    {
+      "key": "11_archivist",
+      "youtube": "",
+      "pages": []
+    }
+  ],
+  "extras": []
+}
