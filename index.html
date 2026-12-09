@@ -31,15 +31,18 @@ h2.sec{font-size:24px;margin:36px 0 14px}
 .story{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
 display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
 .story:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--shadow)}
-.story .thumb{aspect-ratio:17/11;background:var(--sheet);border-bottom:1px solid var(--line);overflow:hidden}
+.story .thumb{aspect-ratio:16/9;background:var(--sheet);border-bottom:1px solid var(--line);overflow:hidden}
 .story .thumb img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:var(--sheet-dim)}
+.story .thumb.art img{filter:none;object-position:center}
+.story .thumb.empty{display:grid;place-items:center;background:var(--lav)}.story .thumb.empty .mark{width:56px;height:56px;opacity:.8}
+.video.art{background:var(--card)}.video.art img{width:100%;height:100%;object-fit:cover}
 .story .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .num{font-size:13px;font-weight:800;color:var(--cherry);letter-spacing:.06em;text-transform:uppercase}
 .story h3{margin:0;font-size:19px;line-height:1.25}.story h3 a{color:var(--ink);text-decoration:none}
 .story h3 a::after{content:"";position:absolute;inset:0}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
 .chip{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--lav);color:var(--ink)}
-.chip.video{background:var(--rose)}.chip.pages{background:var(--chip-pg)}
+.chip.vid{background:var(--rose)}.chip.pages{background:var(--chip-pg)}
 .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;font-weight:800;
 font-size:15px;text-decoration:none;border:0;cursor:pointer;background:var(--cherry);color:var(--on-ink);font-family:inherit}
 .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
@@ -85,17 +88,17 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding:50px 0 40px}
 <p>Cozy stories about a rose-gold knight and her very small lavender dragon, Biscuit. Read them, watch them,
 and color them in.</p><div class="cta"><a class="btn" href="stories/01_lantern.html">Start with story 1</a>
 <a class="btn ghost" href="coloring.html">See all coloring pages</a></div></section>
-<h2 class="sec">The stories</h2><div class="stories"><div class="story"><div class="thumb"></div><div class="body"><span class="num">Story 1</span>
-<h3><a href="stories/01_lantern.html">The Knight of the Last Lantern</a></h3><div class="chips"><span class="chip video">&#9654; Video</span></div></div></div><div class="story"><div class="thumb"></div><div class="body"><span class="num">Story 2</span>
-<h3><a href="stories/02_regiment.html">The Little Painted Regiment</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb"></div><div class="body"><span class="num">Story 3</span>
-<h3><a href="stories/03_tea_party.html">The Tea Party at the Bottom of the Dungeon</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb"></div><div class="body"><span class="num">Story 4</span>
-<h3><a href="stories/04_inn.html">The Save Point at the Inn of Soft Things</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb"></div><div class="body"><span class="num">Story 5</span>
-<h3><a href="stories/05_blocks.html">The Cottage Made of Blocks</a></h3><div class="chips"><span class="chip video">&#9654; Video</span></div></div></div><div class="story"><div class="thumb"></div><div class="body"><span class="num">Story 6</span>
-<h3><a href="stories/06_bakery.html">The Starlight Bakery</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb"></div><div class="body"><span class="num">Story 7</span>
-<h3><a href="stories/07_orc.html">The Orc Who Wanted a Flower Crown</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb"></div><div class="body"><span class="num">Story 8</span>
-<h3><a href="stories/08_pearl_library.html">The Pearl Library Under the Sea</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb"></div><div class="body"><span class="num">Story 9</span>
-<h3><a href="stories/09_cloud_ship.html">The Cloud Ship</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb"></div><div class="body"><span class="num">Story 10</span>
-<h3><a href="stories/10_festival.html">The Festival of Small Wishes</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb"></div><div class="body"><span class="num">Story 11</span>
+<h2 class="sec">The stories</h2><div class="stories"><div class="story"><div class="thumb art"><img loading="lazy" src="art/01_lantern.jpg" alt=""></div><div class="body"><span class="num">Story 1</span>
+<h3><a href="stories/01_lantern.html">The Knight of the Last Lantern</a></h3><div class="chips"><span class="chip vid">&#9654; Video</span></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/02_regiment.jpg" alt=""></div><div class="body"><span class="num">Story 2</span>
+<h3><a href="stories/02_regiment.html">The Little Painted Regiment</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb empty"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M33 6c-2 10-8 20-17 28M33 6c3 11 9 20 15 25" fill="none" stroke="#5b7a3a" stroke-width="3" stroke-linecap="round"/><path d="M33 6c6-3 14-2 18 3-6 2-12 1-18-3z" fill="#7da453"/><circle cx="17" cy="44" r="12" fill="#c8324b"/><circle cx="47" cy="41" r="12" fill="#c8324b"/><circle cx="13" cy="40" r="3" fill="#fff" opacity=".6"/><circle cx="43" cy="37" r="3" fill="#fff" opacity=".6"/></svg></div><div class="body"><span class="num">Story 3</span>
+<h3><a href="stories/03_tea_party.html">The Tea Party at the Bottom of the Dungeon</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/04_inn.jpg" alt=""></div><div class="body"><span class="num">Story 4</span>
+<h3><a href="stories/04_inn.html">The Save Point at the Inn of Soft Things</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/05_blocks.jpg" alt=""></div><div class="body"><span class="num">Story 5</span>
+<h3><a href="stories/05_blocks.html">The Cottage Made of Blocks</a></h3><div class="chips"><span class="chip vid">&#9654; Video</span></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/06_bakery.jpg" alt=""></div><div class="body"><span class="num">Story 6</span>
+<h3><a href="stories/06_bakery.html">The Starlight Bakery</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/07_orc.jpg" alt=""></div><div class="body"><span class="num">Story 7</span>
+<h3><a href="stories/07_orc.html">The Orc Who Wanted a Flower Crown</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/08_pearl_library.jpg" alt=""></div><div class="body"><span class="num">Story 8</span>
+<h3><a href="stories/08_pearl_library.html">The Pearl Library Under the Sea</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/09_cloud_ship.jpg" alt=""></div><div class="body"><span class="num">Story 9</span>
+<h3><a href="stories/09_cloud_ship.html">The Cloud Ship</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/10_festival.jpg" alt=""></div><div class="body"><span class="num">Story 10</span>
+<h3><a href="stories/10_festival.html">The Festival of Small Wishes</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/11_archivist.jpg" alt=""></div><div class="body"><span class="num">Story 11</span>
 <h3><a href="stories/11_archivist.html">The Knight and the Archivist</a></h3><div class="chips"></div></div></div></div></main>
 <footer>Made with love, for Cherry. Goodnight, Biscuit. &#127826;</footer>
 <script>

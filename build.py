@@ -68,15 +68,18 @@ h2.sec{font-size:24px;margin:36px 0 14px}
 .story{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
 display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
 .story:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--shadow)}
-.story .thumb{aspect-ratio:17/11;background:var(--sheet);border-bottom:1px solid var(--line);overflow:hidden}
+.story .thumb{aspect-ratio:16/9;background:var(--sheet);border-bottom:1px solid var(--line);overflow:hidden}
 .story .thumb img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:var(--sheet-dim)}
+.story .thumb.art img{filter:none;object-position:center}
+.story .thumb.empty{display:grid;place-items:center;background:var(--lav)}.story .thumb.empty .mark{width:56px;height:56px;opacity:.8}
+.video.art{background:var(--card)}.video.art img{width:100%;height:100%;object-fit:cover}
 .story .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .num{font-size:13px;font-weight:800;color:var(--cherry);letter-spacing:.06em;text-transform:uppercase}
 .story h3{margin:0;font-size:19px;line-height:1.25}.story h3 a{color:var(--ink);text-decoration:none}
 .story h3 a::after{content:"";position:absolute;inset:0}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
 .chip{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--lav);color:var(--ink)}
-.chip.video{background:var(--rose)}.chip.pages{background:var(--chip-pg)}
+.chip.vid{background:var(--rose)}.chip.pages{background:var(--chip-pg)}
 .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;font-weight:800;
 font-size:15px;text-decoration:none;border:0;cursor:pointer;background:var(--cherry);color:var(--on-ink);font-family:inherit}
 .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
@@ -206,7 +209,10 @@ def main():
         vid = youtube_id(s.get("youtube"))
         video = (f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{vid}?rel=0" '
                  f'title="{html.escape(s["title"])}" allow="encrypted-media; picture-in-picture" allowfullscreen>'
-                 f'</iframe></div>') if vid else '<p class="novideo">The read-aloud video for this one is coming soon.</p>'
+                 f'</iframe></div>') if vid else (
+            (f'<div class="video art"><img src="../art/{s["key"]}.jpg" alt="Illustration for '
+             f'{html.escape(s["title"])}"></div>' if (ROOT / "art" / f'{s["key"]}.jpg').exists() else "")
+            + '<p class="novideo">The read-aloud video for this one is coming soon.</p>')
         paras = "".join(f'<p class="good">{html.escape(p)}</p>' if p.startswith("Goodnight") else
                         f"<p>{html.escape(p)}</p>" for p in s["paras"])
         for p in s["pages"]:
@@ -226,11 +232,15 @@ def main():
 
     cards = []
     for i, s in enumerate(stories):
-        thumb = (f'<div class="thumb"><img loading="lazy" src="{s["pages"][0]["thumb"]}" alt=""></div>'
-                 if s["pages"] else '<div class="thumb"></div>')
+        if (ROOT / "art" / f'{s["key"]}.jpg').exists():       # the story's illustration
+            thumb = f'<div class="thumb art"><img loading="lazy" src="art/{s["key"]}.jpg" alt=""></div>'
+        elif s["pages"]:                                         # else its first coloring page
+            thumb = f'<div class="thumb"><img loading="lazy" src="{s["pages"][0]["thumb"]}" alt=""></div>'
+        else:
+            thumb = f'<div class="thumb empty">{CHERRY_SVG}</div>'
         chips = ""
         if youtube_id(s.get("youtube")):
-            chips += '<span class="chip video">&#9654; Video</span>'
+            chips += '<span class="chip vid">&#9654; Video</span>'
         if s["pages"]:
             chips += f'<span class="chip pages">&#9998; {len(s["pages"])} coloring page{"s" if len(s["pages"]) > 1 else ""}</span>'
         cards.append(f"""<div class="story">{thumb}<div class="body"><span class="num">Story {i+1}</span>
