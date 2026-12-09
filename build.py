@@ -46,8 +46,8 @@ CSS = """
 :root{--paper:#fff8f1;--card:#fffdfa;--ink:#3a2a36;--soft:#7a6672;--cherry:#c8324b;--rose:#f6d3d9;
 --lav:#e6ddf5;--sun:#f4c95d;--line:#ecdcd3;--r:18px;--sheet:#fff;--sheet-dim:none;--chip-pg:#fbedc6;
 --shadow:rgba(120,60,70,.10);--on-ink:#fff;color-scheme:light}
-:root[data-theme=night]{NIGHT}
-@media (prefers-color-scheme:dark){:root:not([data-theme=day]){NIGHT}}
+:root[data-theme=night]{{NIGHT}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=day]){{NIGHT}}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 ui-rounded,"SF Pro Rounded","Nunito",
 "Segoe UI",system-ui,sans-serif;transition:background .3s,color .3s}
