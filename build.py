@@ -4,7 +4,8 @@ Usage: python build.py
 Reads:  stories.md (copy of cherry-bedtime/stories.md), site.json (keys, YouTube links, picked pages),
         coloring/*.pdf + coloring/*.png (from cherry-coloring/publish.py)
 Writes: index.html, coloring.html, stories/<key>.html
-Plain Python, no dependencies. Night mode follows the device setting; the moon/sun button overrides it.
+Locked stories (site.json "unlocked": false) show a locked card: no link, no page, coloring pages hidden.
+The locks are for fun (the text is in stories.md in this repo). Plain Python, no dependencies. Night mode follows the device setting; the moon/sun button overrides it.
 """
 import html, json, re
 from pathlib import Path
@@ -77,6 +78,11 @@ display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
 .num{font-size:13px;font-weight:800;color:var(--cherry);letter-spacing:.06em;text-transform:uppercase}
 .story h3{margin:0;font-size:19px;line-height:1.25}.story h3 a{color:var(--ink);text-decoration:none}
 .story h3 a::after{content:"";position:absolute;inset:0}
+.story.locked:hover{transform:none;box-shadow:none}.story.locked .thumb{position:relative}
+.story.locked .thumb img{filter:blur(9px) saturate(.55) brightness(.9);transform:scale(1.15)}
+.story.locked h3{color:var(--soft)}
+.lock{position:absolute;top:0;left:0;right:0;aspect-ratio:16/9;display:grid;place-items:center;font-size:40px;
+text-shadow:0 2px 12px rgba(0,0,0,.4);pointer-events:none}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
 .chip{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--lav);color:var(--ink)}
 .chip.vid{background:var(--rose)}.chip.pages{background:var(--chip-pg)}
@@ -193,10 +199,13 @@ def main():
     for s, m in zip(stories, meta):
         s.update(m)
         s["pages"] = []
+        s["open"] = bool(m.get("unlocked"))
         for n, stem in enumerate(m.get("pages", []), 1):
             s["pages"].append({"id": stem, "key": m["key"], "n": n, "story_title": s["title"],
                                "png": f"coloring/{stem}.png", "pdf": f"coloring/{stem}.pdf",
                                "thumb": f"coloring/thumbs/{stem}.jpg"})
+        if not s["open"]:
+            s["pages"] = []                  # locked: its coloring pages wait too
         all_pages += s["pages"]
     extras = SITE.get("extras", [])
     for n, stem in enumerate(extras, 1):
@@ -205,7 +214,12 @@ def main():
                           "thumb": f"coloring/thumbs/{stem}.jpg"})
 
     (ROOT / "stories").mkdir(exist_ok=True)
-    for i, s in enumerate(stories):
+    for old in (ROOT / "stories").glob("*.html"):
+        old.unlink()
+    opened = [s for s in stories if s["open"]]
+    for s in opened:
+        i = stories.index(s)
+        j = opened.index(s)
         vid = youtube_id(s.get("youtube"))
         video = (f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{vid}?rel=0" '
                  f'title="{html.escape(s["title"])}" allow="encrypted-media; picture-in-picture" allowfullscreen>'
@@ -219,10 +233,10 @@ def main():
             p["rel"] = "../"
         pages = (f'<h2 class="sec" style="text-align:center">Color this story</h2><div class="pages">'
                  + "".join(page_card(p) for p in s["pages"]) + "</div>") if s["pages"] else ""
-        prev = (f'<a href="{stories[i-1]["key"]}.html">&larr; {html.escape(stories[i-1]["title"])}</a>'
-                if i else "<span></span>")
-        nxt = (f'<a href="{stories[i+1]["key"]}.html">{html.escape(stories[i+1]["title"])} &rarr;</a>'
-               if i + 1 < len(stories) else "<span></span>")
+        prev = (f'<a href="{opened[j-1]["key"]}.html">&larr; {html.escape(opened[j-1]["title"])}</a>'
+                if j else "<span></span>")
+        nxt = (f'<a href="{opened[j+1]["key"]}.html">{html.escape(opened[j+1]["title"])} &rarr;</a>'
+               if j + 1 < len(opened) else "<span></span>")
         body = f"""<main class="wrap"><div class="story-head"><div class="num">Story {i+1}</div>
 <h1>{html.escape(s["title"])}</h1>{f'<div class="date">{s["date"]}</div>' if s["date"] else ""}</div>
 {video}<article class="text">{paras}</article>
@@ -238,6 +252,11 @@ def main():
             thumb = f'<div class="thumb"><img loading="lazy" src="{s["pages"][0]["thumb"]}" alt=""></div>'
         else:
             thumb = f'<div class="thumb empty">{CHERRY_SVG}</div>'
+        if not s["open"]:
+            cards.append(f"""<div class="story locked">{thumb}<span class="lock" aria-hidden="true">&#128274;</span>
+<div class="body"><span class="num">Story {i+1}</span><h3>{html.escape(s["title"])}</h3>
+<div class="chips"><span class="chip">&#128274; Unlocks at bedtime</span></div></div></div>""")
+            continue
         chips = ""
         if youtube_id(s.get("youtube")):
             chips += '<span class="chip vid">&#9654; Video</span>'
@@ -249,7 +268,7 @@ def main():
         if (ROOT / "coloring" / "cherry-coloring-book.pdf").exists() else ""
     body = f"""<main class="wrap"><section class="hero"><h1>Bedtime stories for Cherry</h1>
 <p>Cozy stories about a rose-gold knight and her very small lavender dragon, Biscuit. Read them, watch them,
-and color them in.</p><div class="cta"><a class="btn" href="stories/{stories[0]["key"]}.html">Start with story 1</a>
+and color them in.</p><div class="cta"><a class="btn" href="stories/{opened[-1]["key"]}.html">Newest story</a>
 <a class="btn ghost" href="coloring.html">See all coloring pages</a>{book}</div></section>
 <h2 class="sec">The stories</h2><div class="stories">{"".join(cards)}</div></main>"""
     (ROOT / "index.html").write_text(page("Cherry's Cozy Corner", body, "", "stories"), encoding="utf-8")

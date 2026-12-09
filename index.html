@@ -40,6 +40,11 @@ display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
 .num{font-size:13px;font-weight:800;color:var(--cherry);letter-spacing:.06em;text-transform:uppercase}
 .story h3{margin:0;font-size:19px;line-height:1.25}.story h3 a{color:var(--ink);text-decoration:none}
 .story h3 a::after{content:"";position:absolute;inset:0}
+.story.locked:hover{transform:none;box-shadow:none}.story.locked .thumb{position:relative}
+.story.locked .thumb img{filter:blur(9px) saturate(.55) brightness(.9);transform:scale(1.15)}
+.story.locked h3{color:var(--soft)}
+.lock{position:absolute;top:0;left:0;right:0;aspect-ratio:16/9;display:grid;place-items:center;font-size:40px;
+text-shadow:0 2px 12px rgba(0,0,0,.4);pointer-events:none}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
 .chip{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--lav);color:var(--ink)}
 .chip.vid{background:var(--rose)}.chip.pages{background:var(--chip-pg)}
@@ -86,20 +91,28 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding:50px 0 40px}
 <button class="theme" id="theme" aria-label="Switch between day and night">&#127769;</button></nav></div></header>
 <main class="wrap"><section class="hero"><h1>Bedtime stories for Cherry</h1>
 <p>Cozy stories about a rose-gold knight and her very small lavender dragon, Biscuit. Read them, watch them,
-and color them in.</p><div class="cta"><a class="btn" href="stories/01_lantern.html">Start with story 1</a>
+and color them in.</p><div class="cta"><a class="btn" href="stories/05_blocks.html">Newest story</a>
 <a class="btn ghost" href="coloring.html">See all coloring pages</a></div></section>
 <h2 class="sec">The stories</h2><div class="stories"><div class="story"><div class="thumb art"><img loading="lazy" src="art/01_lantern.jpg" alt=""></div><div class="body"><span class="num">Story 1</span>
-<h3><a href="stories/01_lantern.html">The Knight of the Last Lantern</a></h3><div class="chips"><span class="chip vid">&#9654; Video</span></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/02_regiment.jpg" alt=""></div><div class="body"><span class="num">Story 2</span>
-<h3><a href="stories/02_regiment.html">The Little Painted Regiment</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb empty"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M33 6c-2 10-8 20-17 28M33 6c3 11 9 20 15 25" fill="none" stroke="#5b7a3a" stroke-width="3" stroke-linecap="round"/><path d="M33 6c6-3 14-2 18 3-6 2-12 1-18-3z" fill="#7da453"/><circle cx="17" cy="44" r="12" fill="#c8324b"/><circle cx="47" cy="41" r="12" fill="#c8324b"/><circle cx="13" cy="40" r="3" fill="#fff" opacity=".6"/><circle cx="43" cy="37" r="3" fill="#fff" opacity=".6"/></svg></div><div class="body"><span class="num">Story 3</span>
-<h3><a href="stories/03_tea_party.html">The Tea Party at the Bottom of the Dungeon</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/04_inn.jpg" alt=""></div><div class="body"><span class="num">Story 4</span>
-<h3><a href="stories/04_inn.html">The Save Point at the Inn of Soft Things</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/05_blocks.jpg" alt=""></div><div class="body"><span class="num">Story 5</span>
-<h3><a href="stories/05_blocks.html">The Cottage Made of Blocks</a></h3><div class="chips"><span class="chip vid">&#9654; Video</span></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/06_bakery.jpg" alt=""></div><div class="body"><span class="num">Story 6</span>
-<h3><a href="stories/06_bakery.html">The Starlight Bakery</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/07_orc.jpg" alt=""></div><div class="body"><span class="num">Story 7</span>
-<h3><a href="stories/07_orc.html">The Orc Who Wanted a Flower Crown</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/08_pearl_library.jpg" alt=""></div><div class="body"><span class="num">Story 8</span>
-<h3><a href="stories/08_pearl_library.html">The Pearl Library Under the Sea</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/09_cloud_ship.jpg" alt=""></div><div class="body"><span class="num">Story 9</span>
-<h3><a href="stories/09_cloud_ship.html">The Cloud Ship</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/10_festival.jpg" alt=""></div><div class="body"><span class="num">Story 10</span>
-<h3><a href="stories/10_festival.html">The Festival of Small Wishes</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/11_archivist.jpg" alt=""></div><div class="body"><span class="num">Story 11</span>
-<h3><a href="stories/11_archivist.html">The Knight and the Archivist</a></h3><div class="chips"></div></div></div></div></main>
+<h3><a href="stories/01_lantern.html">The Knight of the Last Lantern</a></h3><div class="chips"><span class="chip vid">&#9654; Video</span></div></div></div><div class="story locked"><div class="thumb art"><img loading="lazy" src="art/02_regiment.jpg" alt=""></div><span class="lock" aria-hidden="true">&#128274;</span>
+<div class="body"><span class="num">Story 2</span><h3>The Little Painted Regiment</h3>
+<div class="chips"><span class="chip">&#128274; Unlocks at bedtime</span></div></div></div><div class="story"><div class="thumb empty"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M33 6c-2 10-8 20-17 28M33 6c3 11 9 20 15 25" fill="none" stroke="#5b7a3a" stroke-width="3" stroke-linecap="round"/><path d="M33 6c6-3 14-2 18 3-6 2-12 1-18-3z" fill="#7da453"/><circle cx="17" cy="44" r="12" fill="#c8324b"/><circle cx="47" cy="41" r="12" fill="#c8324b"/><circle cx="13" cy="40" r="3" fill="#fff" opacity=".6"/><circle cx="43" cy="37" r="3" fill="#fff" opacity=".6"/></svg></div><div class="body"><span class="num">Story 3</span>
+<h3><a href="stories/03_tea_party.html">The Tea Party at the Bottom of the Dungeon</a></h3><div class="chips"></div></div></div><div class="story locked"><div class="thumb art"><img loading="lazy" src="art/04_inn.jpg" alt=""></div><span class="lock" aria-hidden="true">&#128274;</span>
+<div class="body"><span class="num">Story 4</span><h3>The Save Point at the Inn of Soft Things</h3>
+<div class="chips"><span class="chip">&#128274; Unlocks at bedtime</span></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/05_blocks.jpg" alt=""></div><div class="body"><span class="num">Story 5</span>
+<h3><a href="stories/05_blocks.html">The Cottage Made of Blocks</a></h3><div class="chips"><span class="chip vid">&#9654; Video</span></div></div></div><div class="story locked"><div class="thumb art"><img loading="lazy" src="art/06_bakery.jpg" alt=""></div><span class="lock" aria-hidden="true">&#128274;</span>
+<div class="body"><span class="num">Story 6</span><h3>The Starlight Bakery</h3>
+<div class="chips"><span class="chip">&#128274; Unlocks at bedtime</span></div></div></div><div class="story locked"><div class="thumb art"><img loading="lazy" src="art/07_orc.jpg" alt=""></div><span class="lock" aria-hidden="true">&#128274;</span>
+<div class="body"><span class="num">Story 7</span><h3>The Orc Who Wanted a Flower Crown</h3>
+<div class="chips"><span class="chip">&#128274; Unlocks at bedtime</span></div></div></div><div class="story locked"><div class="thumb art"><img loading="lazy" src="art/08_pearl_library.jpg" alt=""></div><span class="lock" aria-hidden="true">&#128274;</span>
+<div class="body"><span class="num">Story 8</span><h3>The Pearl Library Under the Sea</h3>
+<div class="chips"><span class="chip">&#128274; Unlocks at bedtime</span></div></div></div><div class="story locked"><div class="thumb art"><img loading="lazy" src="art/09_cloud_ship.jpg" alt=""></div><span class="lock" aria-hidden="true">&#128274;</span>
+<div class="body"><span class="num">Story 9</span><h3>The Cloud Ship</h3>
+<div class="chips"><span class="chip">&#128274; Unlocks at bedtime</span></div></div></div><div class="story locked"><div class="thumb art"><img loading="lazy" src="art/10_festival.jpg" alt=""></div><span class="lock" aria-hidden="true">&#128274;</span>
+<div class="body"><span class="num">Story 10</span><h3>The Festival of Small Wishes</h3>
+<div class="chips"><span class="chip">&#128274; Unlocks at bedtime</span></div></div></div><div class="story locked"><div class="thumb art"><img loading="lazy" src="art/11_archivist.jpg" alt=""></div><span class="lock" aria-hidden="true">&#128274;</span>
+<div class="body"><span class="num">Story 11</span><h3>The Knight and the Archivist</h3>
+<div class="chips"><span class="chip">&#128274; Unlocks at bedtime</span></div></div></div></div></main>
 <footer>Made with love, for Cherry. Goodnight, Biscuit. &#127826;</footer>
 <script>
 const KEY='cherry-cozy-favs';const favs=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));

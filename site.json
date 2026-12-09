@@ -1,68 +1,79 @@
 {
-  "_help": "One entry per '## ' story in stories.md, same order. youtube: any YouTube link (unlisted is fine). pages: coloring/<stem>.pdf/.png, filled by cherry-coloring/publish.py. art: illustration under cherry-bedtime/art (make_art.py copies it to art/<key>.jpg).",
+  "_help": "One entry per '## ' story in cherry-bedtime/stories.md, same order. unlocked: true publishes the story page, text and its coloring pages (false = a locked card only). youtube: any YouTube link. art: illustration under cherry-bedtime/art (make_art.py copies it to art/<key>.jpg). pages: filled by cherry-coloring/publish.py.",
   "stories": [
     {
       "key": "01_lantern",
+      "unlocked": true,
       "youtube": "https://youtu.be/kos_P-TnK58",
       "art": "story1.png",
       "pages": []
     },
     {
       "key": "02_regiment",
+      "unlocked": false,
       "youtube": "",
       "art": "regiment/best.png",
       "pages": []
     },
     {
       "key": "03_tea_party",
+      "unlocked": true,
       "youtube": "",
       "art": "",
       "pages": []
     },
     {
       "key": "04_inn",
+      "unlocked": false,
       "youtube": "",
       "art": "story3_base_v2.png",
       "pages": []
     },
     {
       "key": "05_blocks",
+      "unlocked": true,
       "youtube": "https://youtu.be/wP4a8u0LmVE",
       "art": "story2.png",
       "pages": []
     },
     {
       "key": "06_bakery",
+      "unlocked": false,
       "youtube": "",
       "art": "bakery/best.png",
       "pages": []
     },
     {
       "key": "07_orc",
+      "unlocked": false,
       "youtube": "",
       "art": "orc/best.png",
       "pages": []
     },
     {
       "key": "08_pearl_library",
+      "unlocked": false,
       "youtube": "",
       "art": "pearl/best.png",
       "pages": []
     },
     {
       "key": "09_cloud_ship",
+      "unlocked": false,
       "youtube": "",
       "art": "cloudship/best.png",
       "pages": []
     },
     {
       "key": "10_festival",
+      "unlocked": false,
       "youtube": "",
       "art": "festival/best.png",
       "pages": []
     },
     {
       "key": "11_archivist",
+      "unlocked": false,
       "youtube": "",
       "art": "story4/best.png",
       "pages": []
