@@ -37,7 +37,7 @@ CHERRY_SVG = ('<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d=
               '14-2 18 3-6 2-12 1-18-3z" fill="#7da453"/><circle cx="17" cy="44" r="12" fill="#c8324b"/><circle '
               'cx="47" cy="41" r="12" fill="#c8324b"/><circle cx="13" cy="40" r="3" fill="#fff" opacity=".6"/><circle '
               'cx="43" cy="37" r="3" fill="#fff" opacity=".6"/></svg>')
-FAVICON = CHERRY_SVG.replace(' class="mark"', "").replace('"', "'").replace("#", "%23")
+FAVICON = CHERRY_SVG.replace(' class="mark"', " xmlns='http://www.w3.org/2000/svg'").replace('"', "'").replace("#", "%23")
 
 NIGHT = ("--paper:#171428;--card:#211d36;--ink:#ece6f6;--soft:#a99fbf;--cherry:#f07a8e;--rose:#4a2f4b;"
          "--lav:#3a3260;--sun:#e9c46a;--line:#342e50;--sheet:#f3efe6;--sheet-dim:brightness(.82);"
@@ -201,6 +201,7 @@ def page(title, body, rel="", current=""):
 <meta name="theme-color" content="#171428" media="(prefers-color-scheme: dark)">
 <script>{HEAD_JS}</script>
 <link rel="icon" href="data:image/svg+xml,{FAVICON}">
+<link rel="icon" type="image/png" sizes="32x32" href="{rel}favicon-32.png"><link rel="apple-touch-icon" href="{rel}apple-touch-icon.png">
 <style>{CSS}</style></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="{rel}index.html">{CHERRY_SVG}Cherry&rsquo;s Cozy Corner</a>
 <nav class="links">{nav("index.html", "Stories", "stories")}{nav("coloring.html", "Coloring pages", "coloring")}
