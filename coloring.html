@@ -72,7 +72,12 @@ body.reading .read-hint{display:none}
 .text.lyrics p{transition:opacity .6s}.text.lyrics p.past{opacity:.4}
 .text.lyrics .w.past{color:var(--soft)}
 .text.lyrics .w.on{color:var(--ink);background:var(--rose)}
-@media (prefers-reduced-motion:reduce){.text .w,.text.lyrics p{transition:none}}
+.video{position:relative}
+.video.loading::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:4px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .8s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.text .w.pending{background:var(--rose);animation:pend 1s ease-in-out infinite}
+@keyframes pend{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.text .w,.text.lyrics p{transition:none}.text .w.pending{animation:none}.video.loading::after{animation-duration:2s}}
 .pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
 .page{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
 .page button.open{all:unset;cursor:zoom-in;display:block}
