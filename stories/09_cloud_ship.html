@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cloud Ship</title><meta name="robots" content="noindex">
+<meta name="theme-color" content="#fff8f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171428" media="(prefers-color-scheme: dark)">
+<script>try{const t=localStorage.getItem("cherry-cozy-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 64 64' aria-hidden='true'><path d='M33 6c-2 10-8 20-17 28M33 6c3 11 9 20 15 25' fill='none' stroke='%235b7a3a' stroke-width='3' stroke-linecap='round'/><path d='M33 6c6-3 14-2 18 3-6 2-12 1-18-3z' fill='%237da453'/><circle cx='17' cy='44' r='12' fill='%23c8324b'/><circle cx='47' cy='41' r='12' fill='%23c8324b'/><circle cx='13' cy='40' r='3' fill='%23fff' opacity='.6'/><circle cx='43' cy='37' r='3' fill='%23fff' opacity='.6'/></svg>">
+<style>
+:root{--paper:#fff8f1;--card:#fffdfa;--ink:#3a2a36;--soft:#7a6672;--cherry:#c8324b;--rose:#f6d3d9;
+--lav:#e6ddf5;--sun:#f4c95d;--line:#ecdcd3;--r:18px;--sheet:#fff;--sheet-dim:none;--chip-pg:#fbedc6;
+--shadow:rgba(120,60,70,.10);--on-ink:#fff;color-scheme:light}
+:root[data-theme=night]{--paper:#171428;--card:#211d36;--ink:#ece6f6;--soft:#a99fbf;--cherry:#f07a8e;--rose:#4a2f4b;--lav:#3a3260;--sun:#e9c46a;--line:#342e50;--sheet:#f3efe6;--sheet-dim:brightness(.82);--chip-pg:#4a4026;--shadow:rgba(0,0,0,.35);--on-ink:#171428;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=day]){--paper:#171428;--card:#211d36;--ink:#ece6f6;--soft:#a99fbf;--cherry:#f07a8e;--rose:#4a2f4b;--lav:#3a3260;--sun:#e9c46a;--line:#342e50;--sheet:#f3efe6;--sheet-dim:brightness(.82);--chip-pg:#4a4026;--shadow:rgba(0,0,0,.35);--on-ink:#171428;color-scheme:dark}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 ui-rounded,"SF Pro Rounded","Nunito",
+"Segoe UI",system-ui,sans-serif;transition:background .3s,color .3s}
+a{color:var(--cherry)}img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{padding:28px 0 8px}header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;
+font-size:22px;letter-spacing:-.01em}.mark{width:34px;height:34px}
+nav.links{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+nav.links a{text-decoration:none;color:var(--ink);padding:7px 14px;border-radius:999px;font-weight:700;font-size:15px}
+nav.links a:hover,nav.links a[aria-current]{background:var(--rose)}
+.theme{font:inherit;font-size:17px;line-height:1;border:1px solid var(--line);background:var(--card);
+color:var(--ink);border-radius:999px;width:38px;height:36px;cursor:pointer}
+.hero{padding:36px 0 18px}.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--soft);max-width:560px;font-size:18px}
+h2.sec{font-size:24px;margin:36px 0 14px}
+.stories{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;padding-bottom:20px}
+.story{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.story:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--shadow)}
+.story .thumb{aspect-ratio:16/9;background:var(--sheet);border-bottom:1px solid var(--line);overflow:hidden}
+.story .thumb img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:var(--sheet-dim)}
+.story .thumb.art img{filter:none;object-position:center}
+.story .thumb.empty{display:grid;place-items:center;background:var(--lav)}.story .thumb.empty .mark{width:56px;height:56px;opacity:.8}
+.video.art{background:var(--card)}.video.art img{width:100%;height:100%;object-fit:cover}
+.story .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.num{font-size:13px;font-weight:800;color:var(--cherry);letter-spacing:.06em;text-transform:uppercase}
+.story h3{margin:0;font-size:19px;line-height:1.25}.story h3 a{color:var(--ink);text-decoration:none}
+.story h3 a::after{content:"";position:absolute;inset:0}
+.story.locked:hover{transform:none;box-shadow:none}.story.locked .thumb{position:relative}
+.story.locked .thumb img{filter:blur(9px) saturate(.55) brightness(.9);transform:scale(1.15)}
+.story.locked h3{color:var(--soft)}
+.lock{position:absolute;top:0;left:0;right:0;aspect-ratio:16/9;display:grid;place-items:center;font-size:40px;
+text-shadow:0 2px 12px rgba(0,0,0,.4);pointer-events:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.chip{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--lav);color:var(--ink)}
+.chip.vid{background:var(--rose)}.chip.pages{background:var(--chip-pg)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;font-weight:800;
+font-size:15px;text-decoration:none;border:0;cursor:pointer;background:var(--cherry);color:var(--on-ink);font-family:inherit}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.05)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+/* story page */
+.story-head{padding:28px 0 6px;text-align:center}.story-head h1{font-size:clamp(28px,4.4vw,42px);line-height:1.15;
+margin:6px 0}.story-head .date{color:var(--soft);font-size:15px}
+.video{max-width:820px;margin:22px auto;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000}
+.video iframe{width:100%;height:100%;border:0}
+.novideo{max-width:820px;margin:18px auto;text-align:center;color:var(--soft);font-size:15px}
+.text{max-width:640px;margin:0 auto;font:19px/1.75 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.text p{margin:0 0 1em}.text p.good{font-style:italic;color:var(--soft);margin:0 0 .3em}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.page{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+.page button.open{all:unset;cursor:zoom-in;display:block}
+.page img{aspect-ratio:17/22;object-fit:contain;width:100%;background:var(--sheet);filter:var(--sheet-dim)}
+.page .bar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;
+border-top:1px solid var(--line);font-size:14px}
+.page .bar a{font-weight:800;text-decoration:none}
+.page .story-name{color:var(--soft);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heart{all:unset;cursor:pointer;font-size:20px;line-height:1;padding:2px 4px;color:var(--soft)}
+.heart[aria-pressed=true]{color:var(--cherry)}
+.pager{display:flex;justify-content:space-between;gap:12px;max-width:820px;margin:40px auto 10px;flex-wrap:wrap}
+.pager a{text-decoration:none;font-weight:800}
+/* grid page */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 18px}
+.filters button{font:inherit;font-size:14px;font-weight:700;padding:6px 13px;border-radius:999px;cursor:pointer;
+border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.pick-open:not(.btn){all:unset;cursor:pointer;color:var(--soft)}
+.story.locked{cursor:pointer}.story.locked .pick-open::after{content:"";position:absolute;inset:0}
+.picked-chip{display:none;background:var(--chip-pg)}.story.picked .picked-chip{display:inline-block}
+.story.picked{border-color:var(--sun)}
+.picker{padding:22px 22px 0;width:min(92vw,560px)}.picker h2{margin:0;font-size:24px}
+.picker-sub{margin:4px 0 14px;color:var(--soft)}
+.picks{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:58vh;overflow:auto}
+.pick{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;gap:2px;padding:12px 14px;
+border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.pick:hover{border-color:var(--cherry)}.pick:focus-visible{outline:2px solid var(--cherry);outline-offset:2px}
+.pick[aria-pressed=true]{border-color:var(--cherry);background:var(--rose)}
+.pick-title{font-weight:800}.pick-teaser{color:var(--soft);font-size:15px;line-height:1.4}
+.pick[aria-pressed=true] .pick-title::before{content:"⭐  "}
+.picker-bar{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;
+padding:14px 0 18px;margin-top:6px}.picker-msg{font-weight:700;font-size:15px}
+dialog{border:0;padding:0;border-radius:var(--r);max-width:min(92vw,720px);background:var(--card);color:var(--ink);
+box-shadow:0 20px 60px rgba(0,0,0,.25)}dialog::backdrop{background:rgba(23,20,40,.6)}
+dialog img{max-height:78vh;width:auto;margin:0 auto;background:var(--sheet);filter:var(--sheet-dim)}
+dialog .bar{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px 14px;
+border-top:1px solid var(--line);flex-wrap:wrap}
+footer{color:var(--soft);font-size:14px;text-align:center;padding:50px 0 40px}
+@media (max-width:560px){body{font-size:16px}.text{font-size:18px}nav.links{margin-left:0}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M33 6c-2 10-8 20-17 28M33 6c3 11 9 20 15 25" fill="none" stroke="#5b7a3a" stroke-width="3" stroke-linecap="round"/><path d="M33 6c6-3 14-2 18 3-6 2-12 1-18-3z" fill="#7da453"/><circle cx="17" cy="44" r="12" fill="#c8324b"/><circle cx="47" cy="41" r="12" fill="#c8324b"/><circle cx="13" cy="40" r="3" fill="#fff" opacity=".6"/><circle cx="43" cy="37" r="3" fill="#fff" opacity=".6"/></svg>Cherry&rsquo;s Cozy Corner</a>
+<nav class="links"><a href="../index.html" aria-current="page">Stories</a><a href="../coloring.html">Coloring pages</a>
+<button class="theme" id="theme" aria-label="Switch between day and night">&#127769;</button></nav></div></header>
+<main class="wrap"><div class="story-head"><div class="num">Story 9</div>
+<h1>The Cloud Ship</h1></div>
+<div class="video art"><img src="../art/09_cloud_ship.jpg" alt="Illustration for The Cloud Ship"></div><p class="novideo">The read-aloud video for this one is coming soon.</p><article class="text"><p>It was a windy night, and Cherry couldn&#x27;t sleep.</p><p>She lay in bed listening to the wind whistle around her tower. The shutters rattled. The weathervane on the roof spun round and round. And then, just as she was starting to doze, she heard something new: a gentle knock, knock, knock against her window.</p><p>She sat up. Biscuit sat up. They looked at each other.</p><p>Then Cherry pulled back the curtain, and there, floating right outside her window, was a ship.</p><p>It was made of white wood that looked soft as a feather. Its sails were stitched from clouds, big puffy ones, glowing faintly in the moonlight. A rope ladder dangled down to her windowsill, and at the top of it, leaning over the railing, was a captain.</p><p>The captain was a fox. A very elegant fox, in a long blue coat with brass buttons and a hat with a feather in it.</p><p>&quot;Good evening,&quot; said the fox, tipping her hat. &quot;I&#x27;m Captain Marigold, of the cloud ship Dandelion. I was told there was someone here who couldn&#x27;t sleep.&quot;</p><p>&quot;That&#x27;s me,&quot; said Cherry.</p><p>&quot;Then you&#x27;re just the passenger I&#x27;m looking for,&quot; said the Captain. &quot;Fancy a voyage? We always return by morning.&quot;</p><p>Cherry grabbed her softest sweater, the yellow one with a little sunflower on the pocket, and climbed the ladder. Biscuit flapped up behind her and landed on the railing with a proud little thump.</p><p>The deck of the Dandelion was covered in soft rugs and big cushions. Lanterns hung from the rigging, glowing gold. The crew were all small creatures: a hedgehog in a striped shirt, two mice who worked the ropes, and an owl who stood at the very top of the mast, keeping lookout.</p><p>&quot;Hoist the sails!&quot; called Captain Marigold.</p><p>The cloud sails filled with wind, and the ship rose up, up, up, past the top of Cherry&#x27;s tower, past the treetops, past the hills, until the whole valley lay below them like a quilt.</p><p>Cherry leaned over the railing and gasped.</p><p>She could see everything. The village lights twinkling like spilled glitter. The river winding through the meadows like a silver ribbon. The dark mountains, and on top of the tallest one, a dragon much bigger than Biscuit, curled up asleep with his tail around his nose.</p><p>&quot;Is that a relative of yours?&quot; Cherry asked.</p><p>&quot;Great-great-uncle Barnaby,&quot; said Biscuit. &quot;He snores really loud. You can hear it from here if you listen.&quot;</p><p>They listened. They could.</p><p>The Dandelion sailed on. They sailed through a cloud so thick and soft that Cherry put out her hand and it felt like cotton candy. They sailed past a flock of geese, who honked hello. They sailed so high that the stars were close enough to touch, and Captain Marigold let Cherry take the wheel and steer them in a slow, wide circle around the moon.</p><p>Then the Captain brought out cocoa in big round mugs, and they all sat on the cushions on the deck together, wrapped in blankets.</p><p>&quot;Captain,&quot; Cherry asked, &quot;why do you sail at night?&quot;</p><p>The fox looked out at the stars. &quot;Because sometimes people&#x27;s thoughts are too loud to sleep,&quot; she said. &quot;And the best thing for a busy mind is to look at something very big and very beautiful for a while. It reminds you that the world is wide, and you&#x27;re safe in it, and everything can wait until tomorrow.&quot;</p><p>Cherry looked out at the wide, quiet sky. And she noticed that her thoughts had gotten very, very quiet too.</p><p>She yawned. Biscuit was already asleep in her lap. The wind had gone soft and steady, rocking the ship like a cradle.</p><p>The last thing Cherry remembered was the Captain tucking a blanket around her shoulders and the gentle creak of the cloud sails as the Dandelion turned toward home.</p><p>When she woke up, she was in her own bed, warm and cozy, with sunlight on her pillow. Biscuit was snoring beside her.</p><p>And on her nightstand, there was a single feather. Soft and white. Just like a cloud.</p><p class="good">Goodnight, Captain Marigold.</p><p class="good">Goodnight, Biscuit.</p><p class="good">Goodnight, Cherry.</p></article>
+<div style="max-width:880px;margin:30px auto 0"></div>
+<nav class="pager"><a href="05_blocks.html">&larr; The Cottage Made of Blocks</a><span></span></nav></main><dialog id="viewer"><img alt=""><div class="bar"><span class="cap"></span>
+<span style="display:flex;gap:8px;align-items:center"><button class="heart" data-id="" aria-label="Favorite">&#9825;</button>
+<a class="btn dl" href="#" download>Download PDF</a>
+<button class="btn ghost" onclick="this.closest('dialog').close()">Close</button></span></div></dialog>
+<footer>Made with love, for Cherry. Goodnight, Biscuit. &#127826;</footer>
+<script>
+const KEY='cherry-cozy-favs';const favs=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));
+function syncHearts(){document.querySelectorAll('.heart').forEach(h=>{const on=favs.has(h.dataset.id);
+h.setAttribute('aria-pressed',on);h.textContent=on?'♥':'♡';});
+const n=document.getElementById('favcount');if(n)n.textContent=favs.size?`(${favs.size})`:'';}
+document.addEventListener('click',e=>{const h=e.target.closest('.heart');if(h){favs.has(h.dataset.id)?
+favs.delete(h.dataset.id):favs.add(h.dataset.id);localStorage.setItem(KEY,JSON.stringify([...favs]));syncHearts();return;}
+const o=e.target.closest('button.open');if(o){const d=document.getElementById('viewer');
+d.querySelector('img').src=o.dataset.full;d.querySelector('img').alt=o.dataset.alt;
+d.querySelector('.dl').href=o.dataset.pdf;d.querySelector('.cap').textContent=o.dataset.alt;
+d.querySelector('.heart').dataset.id=o.dataset.id;syncHearts();d.showModal();}
+if(e.target.matches('dialog'))e.target.close();});
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+const f=b.dataset.f;document.querySelectorAll('.pages .page').forEach(p=>{p.hidden=!(f==='all'||
+(f==='fav'?favs.has(p.dataset.id):p.dataset.story===f));});}));
+syncHearts();
+const PK='cherry-cozy-pick',picker=document.getElementById('picker');
+function syncPick(){const k=localStorage.getItem(PK);
+document.querySelectorAll('.story.locked').forEach(c=>c.classList.toggle('picked',c.dataset.key===k));
+if(!picker)return;let t='';picker.querySelectorAll('.pick').forEach(b=>{const on=b.dataset.key===k;
+b.setAttribute('aria-pressed',on);if(on)t=b.dataset.title;});
+picker.querySelector('.picker-msg').textContent=t?`Next up: ${t}`:'';picker.querySelector('.tell').hidden=!t;}
+document.addEventListener('click',e=>{const o=e.target.closest('.pick-open');if(o&&picker){
+if(o.dataset.key)localStorage.setItem(PK,o.dataset.key);syncPick();picker.showModal();return;}
+const b=e.target.closest('.pick');if(b){const k=localStorage.getItem(PK)===b.dataset.key?null:b.dataset.key;
+k?localStorage.setItem(PK,k):localStorage.removeItem(PK);syncPick();return;}
+if(e.target.closest('.tell')){const t=picker.querySelector('.pick[aria-pressed=true]')?.dataset.title;if(!t)return;
+const msg=`Can you read me "${t}" tonight? \u{1F319}`;const m=picker.querySelector('.picker-msg');
+if(navigator.share)navigator.share({text:msg}).catch(()=>{});
+else navigator.clipboard.writeText(msg).then(()=>{m.textContent='Copied! Paste it to Braden.';});}});
+syncPick();
+const root=document.documentElement,tb=document.getElementById('theme');
+const isNight=()=>root.dataset.theme?root.dataset.theme==='night':matchMedia('(prefers-color-scheme: dark)').matches;
+const syncTheme=()=>{const n=isNight();tb.textContent=n?'☀️':'\u{1F319}';tb.title=n?'Day mode':'Night mode';};
+tb.addEventListener('click',()=>{root.dataset.theme=isNight()?'day':'night';
+localStorage.setItem('cherry-cozy-theme',root.dataset.theme);syncTheme();});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',syncTheme);syncTheme();
+</script></body></html>

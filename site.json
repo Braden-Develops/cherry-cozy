@@ -67,7 +67,7 @@
     },
     {
       "key": "09_cloud_ship",
-      "unlocked": false,
+      "unlocked": true,
       "teaser": "On a windy night, a ship with cloud sails knocks at Cherry's window.",
       "youtube": "",
       "art": "cloudship/best.png",
