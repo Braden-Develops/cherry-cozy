@@ -62,6 +62,17 @@ margin:6px 0}.story-head .date{color:var(--soft);font-size:15px}
 .novideo{max-width:820px;margin:18px auto;text-align:center;color:var(--soft);font-size:15px}
 .text{max-width:640px;margin:0 auto;font:19px/1.75 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
 .text p{margin:0 0 1em}.text p.good{font-style:italic;color:var(--soft);margin:0 0 .3em}
+.read-hint{max-width:640px;margin:-6px auto 16px;text-align:center;color:var(--soft);font-size:15px}
+body.reading .read-hint{display:none}
+.text .w{border-radius:6px;padding:0 .08em;margin:0 -.08em;transition:color .35s,background-color .35s,opacity .35s;cursor:pointer}
+.text.lyrics{position:relative;height:var(--lyr-h,44vh);overflow-y:auto;scrollbar-width:none;padding:0 4px;
+-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.text.lyrics::-webkit-scrollbar{display:none}
+.text.lyrics::before,.text.lyrics::after{content:"";display:block;height:calc(var(--lyr-h,44vh) / 2)}
+.text.lyrics p{transition:opacity .6s}.text.lyrics p.past{opacity:.4}
+.text.lyrics .w.past{color:var(--soft)}
+.text.lyrics .w.on{color:var(--ink);background:var(--rose)}
+@media (prefers-reduced-motion:reduce){.text .w,.text.lyrics p{transition:none}}
 .pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
 .page{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
 .page button.open{all:unset;cursor:zoom-in;display:block}
@@ -114,7 +125,7 @@ and color them in.</p><div class="cta"><button class="btn pick-open">&#10024; Ch
 <div class="chips"><span class="chip">&#128274; Unlocks at bedtime</span><span class="chip picked-chip">&#11088; Picked for next time</span></div></div></div><div class="story locked" data-key="03_tea_party"><div class="thumb art"><img loading="lazy" src="art/03_tea_party.jpg" alt=""></div><span class="lock" aria-hidden="true">&#128274;</span>
 <div class="body"><span class="num">Story 3</span><h3><button class="pick-open" data-key="03_tea_party">The Tea Party at the Bottom of the Dungeon</button></h3>
 <div class="chips"><span class="chip">&#128274; Unlocks at bedtime</span><span class="chip picked-chip">&#11088; Picked for next time</span></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/04_inn.jpg" alt=""></div><div class="body"><span class="num">Story 4</span>
-<h3><a href="stories/04_inn.html">The Save Point at the Inn of Soft Things</a></h3><div class="chips"></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/05_blocks.jpg" alt=""></div><div class="body"><span class="num">Story 5</span>
+<h3><a href="stories/04_inn.html">The Save Point at the Inn of Soft Things</a></h3><div class="chips"><span class="chip vid">&#9654; Video</span></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/05_blocks.jpg" alt=""></div><div class="body"><span class="num">Story 5</span>
 <h3><a href="stories/05_blocks.html">The Cottage Made of Blocks</a></h3><div class="chips"><span class="chip vid">&#9654; Video</span></div></div></div><div class="story locked" data-key="06_bakery"><div class="thumb art"><img loading="lazy" src="art/06_bakery.jpg" alt=""></div><span class="lock" aria-hidden="true">&#128274;</span>
 <div class="body"><span class="num">Story 6</span><h3><button class="pick-open" data-key="06_bakery">The Starlight Bakery</button></h3>
 <div class="chips"><span class="chip">&#128274; Unlocks at bedtime</span><span class="chip picked-chip">&#11088; Picked for next time</span></div></div></div><div class="story locked" data-key="07_orc"><div class="thumb art"><img loading="lazy" src="art/07_orc.jpg" alt=""></div><span class="lock" aria-hidden="true">&#128274;</span>
@@ -122,7 +133,7 @@ and color them in.</p><div class="cta"><button class="btn pick-open">&#10024; Ch
 <div class="chips"><span class="chip">&#128274; Unlocks at bedtime</span><span class="chip picked-chip">&#11088; Picked for next time</span></div></div></div><div class="story locked" data-key="08_pearl_library"><div class="thumb art"><img loading="lazy" src="art/08_pearl_library.jpg" alt=""></div><span class="lock" aria-hidden="true">&#128274;</span>
 <div class="body"><span class="num">Story 8</span><h3><button class="pick-open" data-key="08_pearl_library">The Pearl Library Under the Sea</button></h3>
 <div class="chips"><span class="chip">&#128274; Unlocks at bedtime</span><span class="chip picked-chip">&#11088; Picked for next time</span></div></div></div><div class="story"><div class="thumb art"><img loading="lazy" src="art/09_cloud_ship.jpg" alt=""></div><div class="body"><span class="num">Story 9</span>
-<h3><a href="stories/09_cloud_ship.html">The Cloud Ship</a></h3><div class="chips"></div></div></div><div class="story locked" data-key="10_festival"><div class="thumb art"><img loading="lazy" src="art/10_festival.jpg" alt=""></div><span class="lock" aria-hidden="true">&#128274;</span>
+<h3><a href="stories/09_cloud_ship.html">The Cloud Ship</a></h3><div class="chips"><span class="chip vid">&#9654; Video</span></div></div></div><div class="story locked" data-key="10_festival"><div class="thumb art"><img loading="lazy" src="art/10_festival.jpg" alt=""></div><span class="lock" aria-hidden="true">&#128274;</span>
 <div class="body"><span class="num">Story 10</span><h3><button class="pick-open" data-key="10_festival">The Festival of Small Wishes</button></h3>
 <div class="chips"><span class="chip">&#128274; Unlocks at bedtime</span><span class="chip picked-chip">&#11088; Picked for next time</span></div></div></div><div class="story locked" data-key="11_archivist"><div class="thumb art"><img loading="lazy" src="art/11_archivist.jpg" alt=""></div><span class="lock" aria-hidden="true">&#128274;</span>
 <div class="body"><span class="num">Story 11</span><h3><button class="pick-open" data-key="11_archivist">The Knight and the Archivist</button></h3>

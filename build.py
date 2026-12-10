@@ -2,7 +2,8 @@
 
 Usage: python build.py
 Reads:  stories.md (copy of cherry-bedtime/stories.md), site.json (keys, YouTube links, picked pages),
-        coloring/*.pdf + coloring/*.png (from cherry-coloring/publish.py)
+        coloring/*.pdf + coloring/*.png (from cherry-coloring/publish.py),
+        readalong/<key>.json (word timings from cherry-bedtime/readalong.py: the read-along on video stories)
 Writes: index.html, coloring.html, stories/<key>.html
 Locked stories (site.json "unlocked": false) show a locked card: no link, no page, coloring pages hidden.
 The locks are for fun (the text is in stories.md in this repo). Plain Python, no dependencies. Night mode follows the device setting; the moon/sun button overrides it.
@@ -99,6 +100,17 @@ margin:6px 0}.story-head .date{color:var(--soft);font-size:15px}
 .novideo{max-width:820px;margin:18px auto;text-align:center;color:var(--soft);font-size:15px}
 .text{max-width:640px;margin:0 auto;font:19px/1.75 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
 .text p{margin:0 0 1em}.text p.good{font-style:italic;color:var(--soft);margin:0 0 .3em}
+.read-hint{max-width:640px;margin:-6px auto 16px;text-align:center;color:var(--soft);font-size:15px}
+body.reading .read-hint{display:none}
+.text .w{border-radius:6px;padding:0 .08em;margin:0 -.08em;transition:color .35s,background-color .35s,opacity .35s;cursor:pointer}
+.text.lyrics{position:relative;height:var(--lyr-h,44vh);overflow-y:auto;scrollbar-width:none;padding:0 4px;
+-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.text.lyrics::-webkit-scrollbar{display:none}
+.text.lyrics::before,.text.lyrics::after{content:"";display:block;height:calc(var(--lyr-h,44vh) / 2)}
+.text.lyrics p{transition:opacity .6s}.text.lyrics p.past{opacity:.4}
+.text.lyrics .w.past{color:var(--soft)}
+.text.lyrics .w.on{color:var(--ink);background:var(--rose)}
+@media (prefers-reduced-motion:reduce){.text .w,.text.lyrics p{transition:none}}
 .pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
 .page{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
 .page button.open{all:unset;cursor:zoom-in;display:block}
@@ -184,6 +196,50 @@ localStorage.setItem('cherry-cozy-theme',root.dataset.theme);syncTheme();});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',syncTheme);syncTheme();
 """
 
+READ_JS = r"""
+(()=>{
+const art=document.querySelector('.text[data-read]'),ifr=document.querySelector('.video iframe');
+if(!art||!ifr)return;
+const ws=[...art.querySelectorAll('.w')],ts=ws.map(w=>+w.dataset.t),paras=[...art.querySelectorAll('p')];
+const lastOf=paras.map(p=>ws.indexOf(p.querySelector('.w:last-child')));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let player=null,playing=false,reading=false,base=0,baseAt=0,cur=-1,lineTop=null,raf=0;
+const find=t=>{let lo=0,hi=ts.length-1,r=-1;while(lo<=hi){const m=(lo+hi)>>1;if(ts[m]<=t){r=m;lo=m+1}else hi=m-1}return r};
+function mark(i){
+  if(i===cur)return;
+  const a=Math.max(Math.min(i,cur),0),b=Math.max(i,cur);
+  for(let k=a;k<=b&&k<ws.length;k++){ws[k].classList.toggle('past',k<i);ws[k].classList.toggle('on',k===i)}
+  paras.forEach((p,j)=>p.classList.toggle('past',lastOf[j]<i));
+  cur=i;
+  const w=ws[Math.max(i,0)];
+  if(w.offsetTop!==lineTop){lineTop=w.offsetTop;
+    art.scrollTo({top:w.offsetTop-art.clientHeight/2+w.offsetHeight/2,behavior:reduce?'auto':'smooth'})}
+}
+const now=()=>playing?base+(performance.now()-baseAt)/1000:base;
+function tick(){mark(find(now()+0.08));if(playing)raf=requestAnimationFrame(tick)}
+function sync(){if(!player||!player.getCurrentTime)return;base=player.getCurrentTime();baseAt=performance.now()}
+function size(){const v=ifr.parentElement.getBoundingClientRect();
+  art.style.setProperty('--lyr-h',Math.max(220,innerHeight-v.height-60)+'px')}
+function enter(){if(reading)return;reading=true;document.body.classList.add('reading');art.classList.add('lyrics');
+  size();cur=-1;lineTop=null;
+  const y=ifr.parentElement.getBoundingClientRect().top+scrollY-12;scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
+function leave(){reading=false;playing=false;cancelAnimationFrame(raf);document.body.classList.remove('reading');
+  art.classList.remove('lyrics');ws.forEach(w=>w.classList.remove('on','past'));paras.forEach(p=>p.classList.remove('past'));
+  cur=-1;lineTop=null;art.scrollTop=0}
+function state(s){
+  if(s===1){enter();sync();playing=true;cancelAnimationFrame(raf);tick()}
+  else if(s===0){leave()}
+  else{sync();playing=false;cancelAnimationFrame(raf);tick()}
+}
+setInterval(()=>{if(reading)sync();if(reading&&!playing)tick()},500);
+addEventListener('resize',()=>{if(reading){size();lineTop=null}});
+art.addEventListener('click',e=>{const w=e.target.closest('.w');if(!w||!player||!player.seekTo)return;
+  player.seekTo(Math.max(0,+w.dataset.t-0.3),true);player.playVideo()});
+const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.append(tag);
+window.onYouTubeIframeAPIReady=()=>{player=new YT.Player(ifr,{events:{onStateChange:e=>state(e.data)}})};
+})();
+"""
+
 VIEWER = """<dialog id="viewer"><img alt=""><div class="bar"><span class="cap"></span>
 <span style="display:flex;gap:8px;align-items:center"><button class="heart" data-id="" aria-label="Favorite">&#9825;</button>
 <a class="btn dl" href="#" download>Download PDF</a>
@@ -252,14 +308,23 @@ def main():
         i = stories.index(s)
         j = opened.index(s)
         vid = youtube_id(s.get("youtube"))
-        video = (f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{vid}?rel=0" '
+        video = (f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{vid}?rel=0&enablejsapi=1&playsinline=1" '
                  f'title="{html.escape(s["title"])}" allow="encrypted-media; picture-in-picture" allowfullscreen>'
                  f'</iframe></div>') if vid else (
             (f'<div class="video art"><img src="../art/{s["key"]}.jpg" alt="Illustration for '
              f'{html.escape(s["title"])}"></div>' if (ROOT / "art" / f'{s["key"]}.jpg').exists() else "")
             + '<p class="novideo">The read-aloud video for this one is coming soon.</p>')
-        paras = "".join(f'<p class="good">{html.escape(p)}</p>' if p.startswith("Goodnight") else
-                        f"<p>{html.escape(p)}</p>" for p in s["paras"])
+        read = ROOT / "readalong" / f'{s["key"]}.json'
+        times = json.loads(read.read_text(encoding="utf-8"))["paras"] if (vid and read.exists()) else None
+        if times and [len(p.split()) for p in s["paras"]] != [len(t) for t in times]:
+            print(f'  {s["key"]}: read-along timings no longer match the text, skipping them (rerun readalong.py)')
+            times = None
+        def para_html(n, p):
+            inner = (" ".join(f'<span class="w" data-t="{t}">{html.escape(w)}</span>' for w, t in zip(p.split(), times[n]))
+                     if times else html.escape(p))
+            return f'<p class="good">{inner}</p>' if p.startswith("Goodnight") else f"<p>{inner}</p>"
+        paras = "".join(para_html(n, p) for n, p in enumerate(s["paras"]))
+        hint = '<p class="read-hint">Press play and the words will follow along.</p>' if times else ""
         for p in s["pages"]:
             p["rel"] = "../"
         pages = (f'<h2 class="sec" style="text-align:center">Color this story</h2><div class="pages">'
@@ -270,9 +335,9 @@ def main():
                if j + 1 < len(opened) else "<span></span>")
         body = f"""<main class="wrap"><div class="story-head"><div class="num">Story {i+1}</div>
 <h1>{html.escape(s["title"])}</h1>{f'<div class="date">{s["date"]}</div>' if s["date"] else ""}</div>
-{video}<article class="text">{paras}</article>
+{video}{hint}<article class="text"{" data-read" if times else ""}>{paras}</article>
 <div style="max-width:880px;margin:30px auto 0">{pages}</div>
-<nav class="pager">{prev}{nxt}</nav></main>{VIEWER}"""
+<nav class="pager">{prev}{nxt}</nav></main>{VIEWER}{f"<script>{READ_JS}</script>" if times else ""}"""
         (ROOT / "stories" / f"{s['key']}.html").write_text(page(s["title"], body, "../", "stories"), encoding="utf-8")
 
     cards = []
