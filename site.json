@@ -59,9 +59,9 @@
     },
     {
       "key": "08_pearl_library",
-      "unlocked": false,
+      "unlocked": true,
       "teaser": "A message in a bottle calls Cherry to a library under the sea.",
-      "youtube": "",
+      "youtube": "https://youtu.be/i2eNS3YlU18",
       "art": "pearl/best.png",
       "pages": []
     },
