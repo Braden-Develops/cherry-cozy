@@ -11,7 +11,7 @@
     },
     {
       "key": "02_regiment",
-      "unlocked": false,
+      "unlocked": true,
       "teaser": "Twelve tiny painted soldiers wake up at night to guard Cherry's dreams.",
       "youtube": "",
       "art": "regiment/best.png",
