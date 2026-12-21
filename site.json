@@ -83,9 +83,9 @@
     },
     {
       "key": "11_archivist",
-      "unlocked": false,
+      "unlocked": true,
       "teaser": "A hiccupping dragon, a terrible prophecy, and a librarian named Braden.",
-      "youtube": "",
+      "youtube": "https://youtu.be/D6oaNXC3rE8",
       "art": "story4/best.png",
       "pages": []
     }
