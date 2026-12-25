@@ -88,6 +88,14 @@
       "youtube": "https://youtu.be/D6oaNXC3rE8",
       "art": "story4/best.png",
       "pages": []
+    },
+    {
+      "key": "12_christmas",
+      "unlocked": true,
+      "teaser": "On a snowy Christmas Eve, a cloud ship brings Cherry a mysterious parcel.",
+      "youtube": "https://youtu.be/SOXnqivYJzY",
+      "art": "christmas_placed.png",
+      "pages": []
     }
   ],
   "extras": [

@@ -713,3 +713,89 @@ Goodnight, Biscuit.
 Goodnight, Braden.
 
 Goodnight, Cherry.
+
+## The Night Before Christmas at the Tower
+
+It was Christmas Eve in the Seven Valleys, and the snow had been falling since lunchtime.
+
+Not a storm. Just soft, slow, fat flakes, the kind that land on your mittens and stay a moment so you can admire them. By evening, the whole kingdom looked like it had been dusted with powdered sugar.
+
+In the little stone tower with the round pink door, Cherry was decorating.
+
+She wore her coziest Christmas sweater, red with little white snowflakes and one very tiny capybara in a Santa hat stitched over the heart. Her hair was tied up with a ribbon. Her armor was hung by the door with a sprig of holly tucked into the helmet, because even armor deserves to be festive.
+
+The tree stood in the corner by the piano. It was a little crooked. Cherry had chosen it on purpose, because it looked like it needed a home.
+
+Biscuit was in charge of lights.
+
+This was a mistake, but it was a very cute mistake. He flew around and around the tree with the string of lights in his claws, and by the third lap he had wrapped himself up so completely that he looked like a small, glowing, lavender burrito.
+
+"Help," he said, blinking. "I am the decoration now."
+
+Cherry laughed so hard she had to sit down on the rug. Then she gently unwound him, and together they did it properly, one loop at a time.
+
+Next came the ornaments. Every one of them was special. Cherry had painted them herself over many quiet evenings: a tiny golden lantern, a little stone golem holding a teacup, an orc in a lilac flower crown, a cloud ship with puffy sails, a round pearl, a block-built cottage with a pink roof. Each one was a little memory from a year full of adventures.
+
+And right at the front, where she'd always see it, she hung a little red cherry.
+
+Throughout the evening, there were knocks at the door.
+
+First came Pebble the golem, ducking very carefully under the doorframe, with a tin of cookies shaped exactly like pebbles. "They're gingerbread," he said shyly. "I just made them look like me."
+
+Then came Warboss Grukk, stomping the snow off his boots, holding out a wreath of pine and lilac he had woven all by himself. "NO ONE HELPED ME," he announced proudly. Then, more quietly: "Okay, the elves helped a little."
+
+And last, just as the moon came up, there was a tap-tap-tap at the window. The cloud ship Dandelion floated outside, its sails twinkling with frost. Captain Marigold leaned over the railing and lowered a parcel on a long ribbon.
+
+"Special delivery," called the fox. "It came a very long way. Over a lot of miles."
+
+The parcel was wrapped in brown paper and tied with red string, and on the tag, in careful handwriting, it said: For Cherry. Not to be opened until morning. Merry Christmas from someone far away who's thinking about you.
+
+Cherry held it for a long moment. Then she smiled, the kind of smile that starts in your chest, and placed it under the tree, front and center.
+
+Biscuit sniffed it suspiciously. "Is it honey rolls?"
+
+"Biscuit."
+
+"I'm just asking."
+
+When all the guests had gone home, waving and calling "Merry Christmas!" through the snow, the tower grew quiet.
+
+Cherry made two mugs of hot cocoa, one big and one very small, with marshmallows on top. She lit the fire. And then she sat down at her piano, under the glow of the crooked little tree, and played.
+
+She played the old Christmas carols slowly, the way you play them when it's late and the house is warm. The notes drifted up the spiral stairs and out the window and into the snowy night. Down in the village, people paused in their doorways to listen. Even the owls in the pines stopped to hear.
+
+Biscuit curled up on top of the piano, his chin on his claws.
+
+"I'm going to stay up," he announced, "and see the Winter Gift-Bringer come down the chimney."
+
+"Are you?" said Cherry, still playing softly.
+
+"I am. I'm very awake. I'm the most awake dragon in the whole kingdom."
+
+He lasted four more notes.
+
+Then his eyes closed, and his tiny wings settled, and he began to snore little puffs of glitter. They floated up and sparkled around the tree like extra lights.
+
+Cherry finished the carol very, very softly. Then she lifted Biscuit off the piano and tucked him into his basket by the fire, with a tiny knitted blanket and the smallest stocking you have ever seen hanging just above him.
+
+She wrapped herself in her grandmother's quilt, the one with the two little cherries stitched in the corner, and curled up in the armchair by the tree.
+
+The fire crackled low. The lights twinkled. Outside, the snow kept falling, soft and slow, covering the whole kingdom in a hush.
+
+She looked at the parcel under the tree. She thought about whoever had sent it, far away, under the very same sky. She hoped they were warm tonight. She hoped they were smiling.
+
+They were.
+
+Cherry's eyes grew heavy. The tree glowed. The glitter drifted.
+
+And sometime in the deepest, quietest part of the night, if you had been there, you might have heard the faintest jingle of bells passing over the roof of the little stone tower. Very gently. As if someone up there knew a sleeping knight and a tired little dragon deserved the softest Christmas Eve of all.
+
+In the morning, there would be presents, and snow, and the parcel with the red string.
+
+But for now, there was only rest.
+
+Merry Christmas, Biscuit.
+
+Merry Christmas, little tower.
+
+Merry Christmas, Cherry.
